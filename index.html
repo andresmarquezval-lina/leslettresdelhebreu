@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>L'Aleph-Bet — Les 22 lettres hébraïques</title>
+<meta name="description" content="Explore les 22 lettres de l'alphabet hébreu : signification, valeur en guématria, quiz et calculateur.">
+<style>
+  :root{
+    --bg:#0d1020; --bg2:#151936; --card:#1b2044; --card2:#232a57;
+    --gold:#e8c476; --gold2:#f5dfae; --text:#f2ead8; --muted:#b9b3a4;
+    --accent:#7fb4ff; --radius:16px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Georgia,'Times New Roman',serif;background:radial-gradient(1200px 600px at 50% -10%,#2a3170 0%,var(--bg) 55%);color:var(--text);min-height:100vh}
+  header{text-align:center;padding:3rem 1rem 1.5rem}
+  .star{width:92px;height:92px;margin:0 auto 1rem;animation:spin 60s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  h1{font-size:clamp(2rem,6vw,3.4rem);color:var(--gold2);letter-spacing:.02em}
+  header p{color:var(--muted);max-width:640px;margin:.8rem auto 0;font-size:1.05rem;line-height:1.55}
+  nav{display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap;padding:1.2rem 1rem}
+  nav button{background:var(--card);color:var(--text);border:1px solid #39407a;border-radius:999px;padding:.55rem 1.2rem;font:inherit;font-size:.95rem;cursor:pointer;transition:.2s}
+  nav button:hover,nav button.active{background:var(--gold);color:#231a05;border-color:var(--gold);font-weight:bold}
+  main{max-width:1100px;margin:0 auto;padding:0 1rem 4rem}
+  section{display:none}
+  section.active{display:block}
+  .search{width:100%;padding:.8rem 1rem;border-radius:12px;border:1px solid #39407a;background:var(--bg2);color:var(--text);font:inherit;font-size:1rem;margin-bottom:1.2rem}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:1rem}
+  .letter{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid #39407a;border-radius:var(--radius);padding:1.2rem .8rem;text-align:center;cursor:pointer;transition:.2s}
+  .letter:hover{transform:translateY(-4px);border-color:var(--gold)}
+  .letter .glyph{font-size:3.2rem;line-height:1.1;color:var(--gold2)}
+  .letter .name{font-size:1.15rem;margin-top:.3rem}
+  .letter .value{color:var(--accent);font-size:.95rem;margin-top:.15rem}
+  .letter .meaning{color:var(--muted);font-size:.88rem;margin-top:.35rem;line-height:1.4}
+  .detail{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--gold);border-radius:var(--radius);padding:2rem;margin-bottom:1.5rem;text-align:center}
+  .detail .glyph{font-size:6rem;color:var(--gold2);line-height:1}
+  .detail h2{font-size:2rem;margin:.4rem 0}
+  .detail .value{color:var(--accent);font-size:1.2rem}
+  .detail p{color:var(--muted);max-width:620px;margin:.8rem auto 0;line-height:1.6;font-size:1.05rem}
+  .detail .navbtns{margin-top:1.2rem;display:flex;gap:.6rem;justify-content:center}
+  .detail .navbtns button{background:transparent;color:var(--gold);border:1px solid var(--gold);border-radius:999px;padding:.45rem 1.1rem;font:inherit;cursor:pointer}
+  .detail .navbtns button:hover{background:var(--gold);color:#231a05}
+  .panel{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid #39407a;border-radius:var(--radius);padding:2rem;text-align:center}
+  .panel h2{color:var(--gold2);margin-bottom:.6rem}
+  .panel p{color:var(--muted);line-height:1.6;max-width:620px;margin:0 auto}
+  .quiz-glyph{font-size:6rem;color:var(--gold2);margin:1rem 0}
+  .choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:.8rem;max-width:640px;margin:1.2rem auto}
+  .choices button{background:var(--bg2);color:var(--text);border:1px solid #39407a;border-radius:12px;padding:.9rem;font:inherit;font-size:1.05rem;cursor:pointer;transition:.15s}
+  .choices button:hover{border-color:var(--gold)}
+  .choices button.good{background:#1e5c38;border-color:#3fae6a;color:#eafff2}
+  .choices button.bad{background:#6e2430;border-color:#c04a5a;color:#ffeef0}
+  .score{color:var(--accent);font-size:1.05rem;margin-top:.6rem}
+  .big-btn{background:var(--gold);color:#231a05;border:none;border-radius:999px;padding:.7rem 1.6rem;font:inherit;font-weight:bold;font-size:1rem;cursor:pointer;margin-top:1rem}
+  .big-btn:hover{background:var(--gold2)}
+  .calc-input{width:100%;max-width:520px;padding:.9rem 1rem;border-radius:12px;border:1px solid #39407a;background:var(--bg2);color:var(--text);font:inherit;font-size:1.6rem;text-align:center;direction:rtl;margin:1.2rem auto .4rem;display:block}
+  .calc-result{font-size:2.6rem;color:var(--gold2);margin:.6rem 0}
+  .calc-break{color:var(--muted);font-size:1rem;line-height:1.7;word-break:break-word}
+  .examples{display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap;margin-top:1rem}
+  .examples button{background:transparent;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:.35rem .9rem;font:inherit;cursor:pointer}
+  footer{text-align:center;color:var(--muted);padding:2rem 1rem 3rem;font-size:.92rem;line-height:1.6}
+  footer a{color:var(--gold)}
+</style>
+</head>
+<body>
+<header>
+  <svg class="star" viewBox="0 0 100 100" fill="none" stroke="#e8c476" stroke-width="2.5" aria-hidden="true">
+    <polygon points="50,6 88,72 12,72"/>
+    <polygon points="50,94 12,28 88,28"/>
+  </svg>
+  <h1>L'Aleph-Bet</h1>
+  <p>Les 22 lettres de l'alphabet hébreu — chacune est un son, un nombre et une image.
+     Clique sur une lettre pour découvrir sa signification et sa valeur en guématria.</p>
+</header>
+
+<nav>
+  <button data-tab="lettres" class="active">Les 22 lettres</button>
+  <button data-tab="quiz">Quiz</button>
+  <button data-tab="calc">Calculateur de guématria</button>
+</nav>
+
+<main>
+  <section id="lettres" class="active">
+    <div id="detail"></div>
+    <input class="search" id="search" type="search" placeholder="Rechercher une lettre, une signification, une valeur…">
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section id="quiz">
+    <div class="panel">
+      <h2>Quiz des lettres</h2>
+      <p>Quelle est cette lettre ?</p>
+      <div class="quiz-glyph" id="quizGlyph">א</div>
+      <div class="choices" id="quizChoices"></div>
+      <div class="score" id="quizScore"></div>
+      <button class="big-btn" id="quizNext" style="display:none">Lettre suivante</button>
+    </div>
+  </section>
+
+  <section id="calc">
+    <div class="panel">
+      <h2>Calculateur de guématria</h2>
+      <p>Écris un mot en hébreu (ou clique sur un exemple) : chaque lettre a une valeur numérique, la somme donne la valeur du mot.</p>
+      <input class="calc-input" id="calcInput" type="text" placeholder="שלום" autocomplete="off">
+      <div class="calc-result" id="calcResult">0</div>
+      <div class="calc-break" id="calcBreak"></div>
+      <div class="examples">
+        <button data-word="שלום">שלום — Shalom, paix</button>
+        <button data-word="חי">חי — Haï, vie</button>
+        <button data-word="אמת">אמת — Emet, vérité</button>
+        <button data-word="אהבה">אהבה — Ahava, amour</button>
+        <button data-word="תורה">תורה — Torah</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  Dans la tradition mystique juive, le <em>Sefer Yetzirah</em> enseigne que l'univers a été créé au moyen des 22 lettres.
+  Le Psaume 119 est un acrostiche alphabétique : 22 strophes de 8 versets, une par lettre.<br>
+  Site créé avec Muse — partageable et hébergeable gratuitement via GitHub Pages.
+</footer>
+
+<script>
+const LETTERS = [
+ {g:"א",name:"Aleph",value:1,meaning:"Bœuf, force, unité",desc:"Première lettre, muette : elle porte la voyelle sans avoir de son propre. Elle symbolise l'unicité et la souveraineté, le commencement silencieux de tout."},
+ {g:"ב",name:"Bet",value:2,meaning:"Maison, foyer, famille",desc:"« Bayit », la maison. C'est par le Bet que commence la Torah : Bereshit, « Au commencement ». La lettre de l'accueil et de la bénédiction."},
+ {g:"ג",name:"Gimel",value:3,meaning:"Chameau, voyage, bonté",desc:"Le chameau traverse le désert chargé de provisions : Gimel représente la générosité, celui qui va vers l'autre pour donner."},
+ {g:"ד",name:"Dalet",value:4,meaning:"Porte, passage, humilité",desc:"« Delet », la porte. Elle peut s'ouvrir ou se fermer : la lettre des possibilités, de l'humilité et de celui qui reçoit."},
+ {g:"ה",name:"He",value:5,meaning:"Fenêtre, révélation, souffle",desc:"Présente deux fois dans le Nom divin YHVH, elle évoque le souffle de vie et la révélation."},
+ {g:"ו",name:"Vav",value:6,meaning:"Crochet, clou, liaison",desc:"C'est le « et » hébreu, la lettre qui relie les mots, les idées et les êtres. Sa forme est une simple ligne verticale, un lien."},
+ {g:"ז",name:"Zayin",value:7,meaning:"Arme, épée, subsistance",desc:"Elle ressemble à une épée levée. Le 7 évoque l'accomplissement : le septième jour, le Shabbat."},
+ {g:"ח",name:"Het",value:8,meaning:"Clôture, vie",desc:"Première lettre de « haï », la vie — חי vaut 18, nombre porte-bonheur. Mais elle ouvre aussi le mot « het », la faute : manquer la cible."},
+ {g:"ט",name:"Tet",value:9,meaning:"Serpent, bien caché",desc:"Première lettre de « tov », bon. Le bien dissimulé derrière les apparences, la bonté intérieure."},
+ {g:"י",name:"Yod",value:10,meaning:"Main, œuvre, création",desc:"La plus petite lettre de l'alphabet, et pourtant présente dans le Nom divin : humilité et puissance concentrée, le point d'où tout commence."},
+ {g:"כ",name:"Kaf",value:20,final:"ך",meaning:"Paume de la main, réceptivité",desc:"La paume ouverte qui reçoit. En fin de mot, elle prend la forme finale ך. La capacité à accueillir les bénédictions."},
+ {g:"ל",name:"Lamed",value:30,meaning:"Enseigner, apprendre",desc:"Seule lettre qui dépasse au-dessus de la ligne, elle s'élève vers le ciel : l'étude, l'enseignement, le cœur qui apprend."},
+ {g:"מ",name:"Mem",value:40,final:"ם",meaning:"Eau, matrice",desc:"« Mayim », l'eau. Sa forme finale ם est un carré fermé : les mystères cachés, la source de la vie."},
+ {g:"נ",name:"Nun",value:50,final:"ן",meaning:"Poisson, fécondité, foi",desc:"Le poisson qui se multiplie et s'adapte. Sa forme finale ן descend sous la ligne comme une racine."},
+ {g:"ס",name:"Samekh",value:60,meaning:"Soutien, protection",desc:"Sa forme circulaire et fermée évoque un bouclier, une protection complète qui entoure."},
+ {g:"ע",name:"Ayin",value:70,meaning:"Œil, vision",desc:"« Ayin », l'œil : la vision physique et la perception spirituelle, voir au-delà des apparences."},
+ {g:"פ",name:"Pe",value:80,final:"ף",meaning:"Bouche, parole, expression",desc:"La bouche exprime ce qui est dans le cœur : la puissance créatrice de la parole. Forme finale : ף."},
+ {g:"צ",name:"Tzadi",value:90,final:"ץ",meaning:"Juste, hameçon",desc:"« Tsadik », le juste qui soutient le monde. La justice et la droiture. Forme finale : ץ."},
+ {g:"ק",name:"Qof",value:100,meaning:"Singe, saint, entourer",desc:"Première lettre de « kadosh », saint. Elle évoque la sainteté et ce qui dépasse l'humain."},
+ {g:"ר",name:"Resh",value:200,meaning:"Tête, commencement",desc:"« Rosh », la tête : la pensée, le commencement, celui qui ouvre le chemin."},
+ {g:"ש",name:"Shin",value:300,meaning:"Dent, feu divin",desc:"Ses trois branches évoquent les trois patriarches. Première lettre de « Shalom », la paix, et de « esh », le feu."},
+ {g:"ת",name:"Tav",value:400,meaning:"Signe, marque, vérité",desc:"Dernière lettre, anciennement en forme de croix. Dernière lettre aussi de « emet », la vérité : le sceau, l'accomplissement."}
+];
+
+/* Onglets */
+document.querySelectorAll('nav button').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('main section').forEach(s=>s.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(btn.dataset.tab).classList.add('active');
+  });
+});
+
+/* Grille des lettres */
+const grid=document.getElementById('grid');
+const detail=document.getElementById('detail');
+let current=-1;
+
+function showDetail(i){
+  current=i;
+  const L=LETTERS[i];
+  detail.innerHTML=`
+    <div class="detail">
+      <div class="glyph">${L.g}${L.final?`<span style="font-size:3rem;color:var(--accent)"> ${L.final}</span>`:''}</div>
+      <h2>${i+1}. ${L.name}</h2>
+      <div class="value">Valeur : ${L.value}${L.final?' · forme finale '+L.final:''}</div>
+      <p><strong>${L.meaning}</strong><br>${L.desc}</p>
+      <div class="navbtns">
+        <button id="prevBtn">← Précédente</button>
+        <button id="nextBtn">Suivante →</button>
+      </div>
+    </div>`;
+  document.getElementById('prevBtn').onclick=()=>showDetail((i+LETTERS.length-1)%LETTERS.length);
+  document.getElementById('nextBtn').onclick=()=>showDetail((i+1)%LETTERS.length);
+  detail.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function renderGrid(filter=''){
+  grid.innerHTML='';
+  LETTERS.forEach((L,i)=>{
+    const hay=(L.name+' '+L.meaning+' '+L.value+' '+L.g).toLowerCase();
+    if(filter && !hay.includes(filter.toLowerCase())) return;
+    const div=document.createElement('div');
+    div.className='letter';
+    div.innerHTML=`<div class="glyph">${L.g}</div><div class="name">${L.name}</div>
+      <div class="value">${L.value}</div><div class="meaning">${L.meaning}</div>`;
+    div.onclick=()=>showDetail(i);
+    grid.appendChild(div);
+  });
+  if(!grid.children.length) grid.innerHTML='<p style="color:var(--muted)">Aucune lettre ne correspond à cette recherche.</p>';
+}
+renderGrid();
+document.getElementById('search').addEventListener('input',e=>renderGrid(e.target.value.trim()));
+
+/* Quiz */
+let quizScore=0, quizTotal=0, quizAnswer=null;
+const quizGlyph=document.getElementById('quizGlyph');
+const quizChoices=document.getElementById('quizChoices');
+const quizScoreEl=document.getElementById('quizScore');
+const quizNext=document.getElementById('quizNext');
+
+function newQuiz(){
+  quizNext.style.display='none';
+  const idx=Math.floor(Math.random()*LETTERS.length);
+  quizAnswer=LETTERS[idx];
+  quizGlyph.textContent=quizAnswer.g;
+  const options=new Set([idx]);
+  while(options.size<4) options.add(Math.floor(Math.random()*LETTERS.length));
+  const shuffled=[...options].sort(()=>Math.random()-.5);
+  quizChoices.innerHTML='';
+  shuffled.forEach(i=>{
+    const b=document.createElement('button');
+    b.textContent=LETTERS[i].name;
+    b.onclick=()=>{
+      quizTotal++;
+      [...quizChoices.children].forEach(c=>c.disabled=true);
+      if(LETTERS[i]===quizAnswer){ b.classList.add('good'); quizScore++; }
+      else{
+        b.classList.add('bad');
+        [...quizChoices.children].forEach(c=>{ if(c.textContent===quizAnswer.name) c.classList.add('good'); });
+      }
+      quizScoreEl.textContent=`${quizAnswer.g} ${quizAnswer.name} — valeur ${quizAnswer.value} · ${quizAnswer.meaning} · Score : ${quizScore}/${quizTotal}`;
+      quizNext.style.display='inline-block';
+    };
+    quizChoices.appendChild(b);
+  });
+}
+quizNext.onclick=newQuiz;
+newQuiz();
+
+/* Calculateur de guématria */
+const VALUES={};
+LETTERS.forEach(L=>{ VALUES[L.g]=L; if(L.final) VALUES[L.final]=L; });
+const calcInput=document.getElementById('calcInput');
+const calcResult=document.getElementById('calcResult');
+const calcBreak=document.getElementById('calcBreak');
+
+function calc(){
+  const word=calcInput.value.trim();
+  let total=0; const parts=[];
+  for(const ch of word){
+    const L=VALUES[ch];
+    if(L){ total+=L.value; parts.push(`${ch} ${L.name} = ${L.value}`); }
+  }
+  calcResult.textContent=total;
+  calcBreak.textContent=parts.length?parts.join('  +  '):'';
+}
+calcInput.addEventListener('input',calc);
+document.querySelectorAll('.examples button').forEach(b=>{
+  b.onclick=()=>{ calcInput.value=b.dataset.word; calc(); };
+});
+calcInput.value='שלום'; calc();
+</script>
+</body>
+</html>
